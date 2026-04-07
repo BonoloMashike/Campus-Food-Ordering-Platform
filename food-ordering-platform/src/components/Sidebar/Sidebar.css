@@ -1,0 +1,80 @@
+/* Sidebar container */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  background-color: #1a1a1a;
+  color: white;
+  width: 187px; /* reduced from 250px */
+  transition: width 0.3s ease;
+  overflow: hidden;
+  padding-top: 100px; /* to account for top navbar */
+  display: flex;
+  flex-direction: column;
+  z-index: 99;
+}
+
+/* Closed state */
+.sidebar.closed {
+  width: 50px; /* scaled proportionally smaller */
+  padding-top: 100px;
+}
+
+/* Toggle button */
+.toggle-btn {
+  position: absolute;
+  top: 20px;
+  right: -40px; /* still outside sidebar */
+  width: 35px;
+  height: 30px;
+  background: #1a1a1a;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 5px;
+  z-index: 100;
+}
+
+/* Hamburger lines */
+.toggle-btn .line {
+  width: 20px;
+  height: 3px;
+  background-color: white;
+  display: block;
+  border-radius: 2px;
+}
+
+/* Sidebar menu */
+.sidebar-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-menu li {
+  padding: 15px 15px; /* smaller horizontal padding for slim sidebar */
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.2s;
+}
+
+.sidebar-menu li:hover {
+  background-color: #333;
+}
+
+/* When sidebar is closed, hide text */
+.sidebar.closed .sidebar-menu li {
+  text-align: center;
+  font-size: 0;
+}
+
+.sidebar.closed .sidebar-menu li::before {
+  content: '•';
+  font-size: 18px;
+  display: inline-block;
+}
